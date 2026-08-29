@@ -1,0 +1,1382 @@
+{
+  "generated_at": "2026-08-29T14:09:47.410629Z",
+  "questions": {
+    "category_revenue_national": [
+      {
+        "category": "health_beauty",
+        "revenue": 1441248.07,
+        "units": 9670,
+        "avg_item_value": 149.04
+      },
+      {
+        "category": "watches_gifts",
+        "revenue": 1305541.61,
+        "units": 5991,
+        "avg_item_value": 217.92
+      },
+      {
+        "category": "bed_bath_table",
+        "revenue": 1241681.72,
+        "units": 11115,
+        "avg_item_value": 111.71
+      },
+      {
+        "category": "sports_leisure",
+        "revenue": 1156656.48,
+        "units": 8641,
+        "avg_item_value": 133.86
+      },
+      {
+        "category": "computers_accessories",
+        "revenue": 1059272.4,
+        "units": 7827,
+        "avg_item_value": 135.34
+      },
+      {
+        "category": "furniture_decor",
+        "revenue": 902511.79,
+        "units": 8334,
+        "avg_item_value": 108.29
+      },
+      {
+        "category": "housewares",
+        "revenue": 778397.77,
+        "units": 6964,
+        "avg_item_value": 111.77
+      },
+      {
+        "category": "cool_stuff",
+        "revenue": 719329.95,
+        "units": 3796,
+        "avg_item_value": 189.5
+      },
+      {
+        "category": "auto",
+        "revenue": 685384.32,
+        "units": 4235,
+        "avg_item_value": 161.84
+      },
+      {
+        "category": "garden_tools",
+        "revenue": 584219.21,
+        "units": 4347,
+        "avg_item_value": 134.4
+      }
+    ],
+    "product_growth_last_12m": [
+      {
+        "product_id": "9ecadb84c81da840dbf3564378b586e9",
+        "category": "furniture_decor",
+        "current_revenue": 4840.22,
+        "previous_revenue": 50.25,
+        "current_units": 96,
+        "previous_units": 1,
+        "growth_pct": 9532.278606965174
+      },
+      {
+        "product_id": "595fac2a385ac33a80bd5114aec74eb8",
+        "category": "perfumery",
+        "current_revenue": 14105.62,
+        "previous_revenue": 158.25,
+        "current_units": 105,
+        "previous_units": 1,
+        "growth_pct": 8813.503949447077
+      },
+      {
+        "product_id": "8c292ca193d326152e335d77176746f0",
+        "category": "health_beauty",
+        "current_revenue": 15516.33,
+        "previous_revenue": 184.93,
+        "current_units": 91,
+        "previous_units": 1,
+        "growth_pct": 8290.380143838209
+      },
+      {
+        "product_id": "165f86fe8b799a708a20ee4ba125c289",
+        "category": "cool_stuff",
+        "current_revenue": 19989.97,
+        "previous_revenue": 301.38,
+        "current_units": 107,
+        "previous_units": 2,
+        "growth_pct": 6532.812396310306
+      },
+      {
+        "product_id": "fc1d8637c0268af3db482c14b7ef8e75",
+        "category": "bed_bath_table",
+        "current_revenue": 9312.5,
+        "previous_revenue": 143.39,
+        "current_units": 56,
+        "previous_units": 1,
+        "growth_pct": 6394.525420182718
+      },
+      {
+        "product_id": "18b0e642cbae7251e60a64aa07dd9eb9",
+        "category": "computers_accessories",
+        "current_revenue": 3090.87,
+        "previous_revenue": 53.05,
+        "current_units": 73,
+        "previous_units": 1,
+        "growth_pct": 5726.333647502356
+      },
+      {
+        "product_id": "43423cdffde7fda63d0414ed38c11a73",
+        "category": "watches_gifts",
+        "current_revenue": 7373.49,
+        "previous_revenue": 145.99,
+        "current_units": 91,
+        "previous_units": 2,
+        "growth_pct": 4950.681553531063
+      },
+      {
+        "product_id": "2ffdf10e724b958c0f7ea69e97d32f64",
+        "category": "watches_gifts",
+        "current_revenue": 11697.18,
+        "previous_revenue": 242.1,
+        "current_units": 51,
+        "previous_units": 1,
+        "growth_pct": 4731.548946716233
+      },
+      {
+        "product_id": "e59dd207c69d86e890febadc796d1078",
+        "category": "cool_stuff",
+        "current_revenue": 9821.43,
+        "previous_revenue": 204.07,
+        "current_units": 61,
+        "previous_units": 1,
+        "growth_pct": 4712.775028176606
+      },
+      {
+        "product_id": "d285360f29ac7fd97640bf0baef03de0",
+        "category": "watches_gifts",
+        "current_revenue": 32901.88,
+        "previous_revenue": 705.69,
+        "current_units": 121,
+        "previous_units": 2,
+        "growth_pct": 4562.370162535958
+      },
+      {
+        "product_id": "e1da6ab77f4859eb17950e5df1c0f815",
+        "category": "pet_shop",
+        "current_revenue": 2682.72,
+        "previous_revenue": 57.63,
+        "current_units": 40,
+        "previous_units": 1,
+        "growth_pct": 4555.075481520042
+      },
+      {
+        "product_id": "0a4093a4af429dc0a9334300e5c13ae5",
+        "category": "health_beauty",
+        "current_revenue": 1760.61,
+        "previous_revenue": 41.75,
+        "current_units": 43,
+        "previous_units": 1,
+        "growth_pct": 4117.029940119761
+      },
+      {
+        "product_id": "431d674f9a4fbd0957ecf6ba3fcb6899",
+        "category": "telephony",
+        "current_revenue": 15595.56,
+        "previous_revenue": 371.15,
+        "current_units": 52,
+        "previous_units": 1,
+        "growth_pct": 4101.956082446451
+      },
+      {
+        "product_id": "4c2394abfbac7ff59ec7a420918562fa",
+        "category": "health_beauty",
+        "current_revenue": 12212.36,
+        "previous_revenue": 301.68,
+        "current_units": 120,
+        "previous_units": 3,
+        "growth_pct": 3948.117210289048
+      },
+      {
+        "product_id": "6f3b5b605d91b7439c5e3f5a8dffeea7",
+        "category": "watches_gifts",
+        "current_revenue": 20440.56,
+        "previous_revenue": 509.41,
+        "current_units": 115,
+        "previous_units": 2,
+        "growth_pct": 3912.594962800102
+      }
+    ],
+    "product_losing_share": [
+      {
+        "product_id": "bb50f2e236e5eea0100680137654686c",
+        "current_revenue": 65529.65,
+        "previous_revenue": 2076.45,
+        "current_share_pct": 0.5406910810200547,
+        "previous_share_pct": 0.055759441879794466,
+        "share_loss_pct": 0.4849316391402602
+      },
+      {
+        "product_id": "d1c427060a0f73f6b889a5c7c61f2ac4",
+        "current_revenue": 55930.32,
+        "previous_revenue": 5045.71,
+        "current_share_pct": 0.4614861392148071,
+        "previous_share_pct": 0.13549373858619168,
+        "share_loss_pct": 0.3259924006286154
+      },
+      {
+        "product_id": "aca2eb7d00ea1a7b8ebd4e68314663af",
+        "current_revenue": 43191.58,
+        "previous_revenue": 1629.18,
+        "current_share_pct": 0.3563776409787657,
+        "previous_share_pct": 0.0437487864006952,
+        "share_loss_pct": 0.3126288545780705
+      },
+      {
+        "product_id": "d285360f29ac7fd97640bf0baef03de0",
+        "current_revenue": 32901.88,
+        "previous_revenue": 705.69,
+        "current_share_pct": 0.27147639373615023,
+        "previous_share_pct": 0.01895007370278704,
+        "share_loss_pct": 0.25252632003336317
+      },
+      {
+        "product_id": "7a10781637204d8d10485c71a6108a2e",
+        "current_revenue": 30587.4,
+        "previous_revenue": 2203.34,
+        "current_share_pct": 0.2523794094977284,
+        "previous_share_pct": 0.05916685143944055,
+        "share_loss_pct": 0.19321255805828788
+      },
+      {
+        "product_id": "f819f0c84a64f02d3a5606ca95edd272",
+        "current_revenue": 28630.54,
+        "previous_revenue": 1819.15,
+        "current_share_pct": 0.23623318028995907,
+        "previous_share_pct": 0.04885009930199528,
+        "share_loss_pct": 0.1873830809879638
+      },
+      {
+        "product_id": "52c80cedd4e90108bf4fa6a206ef6b03",
+        "current_revenue": 25022.83,
+        "previous_revenue": 863.43,
+        "current_share_pct": 0.20646563811772312,
+        "previous_share_pct": 0.023185906187132333,
+        "share_loss_pct": 0.18327973193059077
+      },
+      {
+        "product_id": "165f86fe8b799a708a20ee4ba125c289",
+        "current_revenue": 19989.97,
+        "previous_revenue": 301.38,
+        "current_share_pct": 0.16493905413592874,
+        "previous_share_pct": 0.008093034069557397,
+        "share_loss_pct": 0.15684602006637133
+      },
+      {
+        "product_id": "6f3b5b605d91b7439c5e3f5a8dffeea7",
+        "current_revenue": 20440.56,
+        "previous_revenue": 509.41,
+        "current_share_pct": 0.16865691306233574,
+        "previous_share_pct": 0.013679316760811046,
+        "share_loss_pct": 0.1549775963015247
+      },
+      {
+        "product_id": "368c6c730842d78016ad823897a372db",
+        "current_revenue": 25212.74,
+        "previous_revenue": 2771.66,
+        "current_share_pct": 0.2080326027390284,
+        "previous_share_pct": 0.0744280934674811,
+        "share_loss_pct": 0.13360450927154732
+      },
+      {
+        "product_id": "53b36df67ebb7c41585e8d54d6772e08",
+        "current_revenue": 34101.53,
+        "previous_revenue": 5856.4,
+        "current_share_pct": 0.28137481460892627,
+        "previous_share_pct": 0.15726340409103437,
+        "share_loss_pct": 0.1241114105178919
+      },
+      {
+        "product_id": "8c292ca193d326152e335d77176746f0",
+        "current_revenue": 15516.33,
+        "previous_revenue": 184.93,
+        "current_share_pct": 0.12802664505554212,
+        "previous_share_pct": 0.004965972494801412,
+        "share_loss_pct": 0.1230606725607407
+      },
+      {
+        "product_id": "431d674f9a4fbd0957ecf6ba3fcb6899",
+        "current_revenue": 15595.56,
+        "previous_revenue": 371.15,
+        "current_share_pct": 0.12868037896605772,
+        "previous_share_pct": 0.00996658568888522,
+        "share_loss_pct": 0.11871379327717249
+      },
+      {
+        "product_id": "8ed094bfe076c568f6bb10feada3f75d",
+        "current_revenue": 16362.18,
+        "previous_revenue": 609.76,
+        "current_share_pct": 0.13500583006386754,
+        "previous_share_pct": 0.0163740409259185,
+        "share_loss_pct": 0.11863178913794906
+      },
+      {
+        "product_id": "595fac2a385ac33a80bd5114aec74eb8",
+        "current_revenue": 14105.62,
+        "previous_revenue": 158.25,
+        "current_share_pct": 0.11638674899466278,
+        "previous_share_pct": 0.004249527644526704,
+        "share_loss_pct": 0.11213722135013607
+      }
+    ],
+    "revenue_by_region_state": [
+      {
+        "region": "Sudeste",
+        "state": "SP",
+        "revenue": 5903269.86,
+        "units": 47311
+      },
+      {
+        "region": "Sudeste",
+        "state": "RJ",
+        "revenue": 2121634.92,
+        "units": 14532
+      },
+      {
+        "region": "Sudeste",
+        "state": "MG",
+        "revenue": 1851495.39,
+        "units": 13082
+      },
+      {
+        "region": "Sul",
+        "state": "RS",
+        "revenue": 884104.98,
+        "units": 6224
+      },
+      {
+        "region": "Sul",
+        "state": "PR",
+        "revenue": 799191.7,
+        "units": 5731
+      },
+      {
+        "region": "Nordeste",
+        "state": "BA",
+        "revenue": 610787.43,
+        "units": 3793
+      },
+      {
+        "region": "Sul",
+        "state": "SC",
+        "revenue": 607985.25,
+        "units": 4164
+      },
+      {
+        "region": "Centro-Oeste",
+        "state": "DF",
+        "revenue": 351596.23,
+        "units": 2396
+      },
+      {
+        "region": "Centro-Oeste",
+        "state": "GO",
+        "revenue": 346672.34,
+        "units": 2325
+      },
+      {
+        "region": "Sudeste",
+        "state": "ES",
+        "revenue": 323971.1,
+        "units": 2247
+      },
+      {
+        "region": "Nordeste",
+        "state": "PE",
+        "revenue": 320968.75,
+        "units": 1800
+      },
+      {
+        "region": "Nordeste",
+        "state": "CE",
+        "revenue": 275522.69,
+        "units": 1477
+      },
+      {
+        "region": "Norte",
+        "state": "PA",
+        "revenue": 217586.58,
+        "units": 1079
+      },
+      {
+        "region": "Centro-Oeste",
+        "state": "MT",
+        "revenue": 186108.43,
+        "units": 1054
+      },
+      {
+        "region": "Nordeste",
+        "state": "MA",
+        "revenue": 151110.94,
+        "units": 823
+      },
+      {
+        "region": "Nordeste",
+        "state": "PB",
+        "revenue": 140678.83,
+        "units": 600
+      },
+      {
+        "region": "Centro-Oeste",
+        "state": "MS",
+        "revenue": 135768.33,
+        "units": 818
+      },
+      {
+        "region": "Nordeste",
+        "state": "PI",
+        "revenue": 108034.41,
+        "units": 541
+      },
+      {
+        "region": "Nordeste",
+        "state": "RN",
+        "revenue": 101656.43,
+        "units": 528
+      },
+      {
+        "region": "Nordeste",
+        "state": "AL",
+        "revenue": 95750.02,
+        "units": 442
+      },
+      {
+        "region": "Nordeste",
+        "state": "SE",
+        "revenue": 72784.9,
+        "units": 383
+      },
+      {
+        "region": "Norte",
+        "state": "TO",
+        "revenue": 61354.42,
+        "units": 315
+      },
+      {
+        "region": "Norte",
+        "state": "RO",
+        "revenue": 57558.02,
+        "units": 278
+      },
+      {
+        "region": "Norte",
+        "state": "AM",
+        "revenue": 27750.92,
+        "units": 164
+      },
+      {
+        "region": "Norte",
+        "state": "AC",
+        "revenue": 19669.7,
+        "units": 92
+      },
+      {
+        "region": "Norte",
+        "state": "AP",
+        "revenue": 16262.8,
+        "units": 82
+      },
+      {
+        "region": "Norte",
+        "state": "RR",
+        "revenue": 10064.62,
+        "units": 52
+      }
+    ],
+    "revenue_by_city": [
+      {
+        "region": "Sudeste",
+        "city": "sao paulo",
+        "revenue": 2163788.47,
+        "units": 17758
+      },
+      {
+        "region": "Sudeste",
+        "city": "rio de janeiro",
+        "revenue": 1148072.03,
+        "units": 7801
+      },
+      {
+        "region": "Sudeste",
+        "city": "belo horizonte",
+        "revenue": 415474.86,
+        "units": 3125
+      },
+      {
+        "region": "Centro-Oeste",
+        "city": "brasilia",
+        "revenue": 350777.82,
+        "units": 2383
+      },
+      {
+        "region": "Sul",
+        "city": "curitiba",
+        "revenue": 244359.94,
+        "units": 1747
+      },
+      {
+        "region": "Sul",
+        "city": "porto alegre",
+        "revenue": 223426.64,
+        "units": 1609
+      },
+      {
+        "region": "Nordeste",
+        "city": "salvador",
+        "revenue": 216251.09,
+        "units": 1408
+      },
+      {
+        "region": "Sudeste",
+        "city": "campinas",
+        "revenue": 211984.44,
+        "units": 1650
+      },
+      {
+        "region": "Sudeste",
+        "city": "guarulhos",
+        "revenue": 163194.25,
+        "units": 1326
+      },
+      {
+        "region": "Sudeste",
+        "city": "niteroi",
+        "revenue": 137171.89,
+        "units": 978
+      },
+      {
+        "region": "Centro-Oeste",
+        "city": "goiania",
+        "revenue": 123372.41,
+        "units": 813
+      },
+      {
+        "region": "Sudeste",
+        "city": "sao bernardo do campo",
+        "revenue": 119024.85,
+        "units": 1060
+      },
+      {
+        "region": "Nordeste",
+        "city": "fortaleza",
+        "revenue": 118646.07,
+        "units": 728
+      },
+      {
+        "region": "Sudeste",
+        "city": "santos",
+        "revenue": 111213.78,
+        "units": 817
+      },
+      {
+        "region": "Nordeste",
+        "city": "recife",
+        "revenue": 109058.61,
+        "units": 673
+      },
+      {
+        "region": "Sudeste",
+        "city": "santo andre",
+        "revenue": 104630.62,
+        "units": 890
+      },
+      {
+        "region": "Sul",
+        "city": "florianopolis",
+        "revenue": 99247.46,
+        "units": 656
+      },
+      {
+        "region": "Norte",
+        "city": "belem",
+        "revenue": 95561.59,
+        "units": 486
+      },
+      {
+        "region": "Sudeste",
+        "city": "osasco",
+        "revenue": 93205.21,
+        "units": 843
+      },
+      {
+        "region": "Sudeste",
+        "city": "jundiai",
+        "revenue": 91359.09,
+        "units": 655
+      }
+    ],
+    "store_summary": [
+      {
+        "seller_id": "4869f7a5dfa277a7dca6462dcf3b52b2",
+        "city": "guariba",
+        "state": "SP",
+        "revenue": 249640.7,
+        "units": 1156,
+        "margin_proxy": 209304.56,
+        "margin_rate_pct": 91.21,
+        "area_m2": 224,
+        "revenue_per_m2": 1114.4674107142857,
+        "margin_proxy_per_unit": 181.05930795847752
+      },
+      {
+        "seller_id": "7c67e1448b00f6e969d365cea6b010ab",
+        "city": "itaquaquecetuba",
+        "state": "SP",
+        "revenue": 239536.44,
+        "units": 1364,
+        "margin_proxy": 136311.34,
+        "margin_rate_pct": 72.54,
+        "area_m2": 119,
+        "revenue_per_m2": 2012.9112605042017,
+        "margin_proxy_per_unit": 99.935
+      },
+      {
+        "seller_id": "53243585a1d6dc2643021fd1853d8905",
+        "city": "lauro de freitas",
+        "state": "BA",
+        "revenue": 235856.68,
+        "units": 410,
+        "margin_proxy": 209695.42,
+        "margin_rate_pct": 94.13,
+        "area_m2": 97,
+        "revenue_per_m2": 2431.5121649484536,
+        "margin_proxy_per_unit": 511.4522439024391
+      },
+      {
+        "seller_id": "4a3ca9315b744ce9f8e9374361493884",
+        "city": "ibitinga",
+        "state": "SP",
+        "revenue": 235539.96,
+        "units": 1987,
+        "margin_proxy": 165405.88,
+        "margin_rate_pct": 82.51,
+        "area_m2": 172,
+        "revenue_per_m2": 1369.4183720930232,
+        "margin_proxy_per_unit": 83.24402617010568
+      },
+      {
+        "seller_id": "fa1c13f2614d7b5c4749cbc52fecda94",
+        "city": "sumare",
+        "state": "SP",
+        "revenue": 204084.73,
+        "units": 586,
+        "margin_proxy": 183999.33,
+        "margin_rate_pct": 94.82,
+        "area_m2": 262,
+        "revenue_per_m2": 778.9493511450382,
+        "margin_proxy_per_unit": 313.99203071672355
+      },
+      {
+        "seller_id": "da8622b14eb17ae2831f4ac5b9dab84a",
+        "city": "piracicaba",
+        "state": "SP",
+        "revenue": 185192.32,
+        "units": 1551,
+        "margin_proxy": 135280.82,
+        "margin_rate_pct": 84.43,
+        "area_m2": 251,
+        "revenue_per_m2": 737.8180079681275,
+        "margin_proxy_per_unit": 87.22167633784656
+      },
+      {
+        "seller_id": "7e93a43ef30c4f03f38b393420bc753a",
+        "city": "barueri",
+        "state": "SP",
+        "revenue": 182754.05,
+        "units": 340,
+        "margin_proxy": 170109.69,
+        "margin_rate_pct": 96.42,
+        "area_m2": 287,
+        "revenue_per_m2": 636.7736933797909,
+        "margin_proxy_per_unit": 500.32261764705885
+      },
+      {
+        "seller_id": "1025f0e2d44d7041d6cf58b6550e0bfa",
+        "city": "sao paulo",
+        "state": "SP",
+        "revenue": 172860.69,
+        "units": 1428,
+        "margin_proxy": 105076.41,
+        "margin_rate_pct": 75.61,
+        "area_m2": 105,
+        "revenue_per_m2": 1646.2922857142858,
+        "margin_proxy_per_unit": 73.58292016806723
+      },
+      {
+        "seller_id": "7a67c85e85bb2ce8582c35f2203ad736",
+        "city": "sao paulo",
+        "state": "SP",
+        "revenue": 162648.38,
+        "units": 1171,
+        "margin_proxy": 120842.68,
+        "margin_rate_pct": 85.25,
+        "area_m2": 81,
+        "revenue_per_m2": 2008.0046913580247,
+        "margin_proxy_per_unit": 103.19614005123825
+      },
+      {
+        "seller_id": "955fee9216a65b617aa5c0531780ce60",
+        "city": "sao paulo",
+        "state": "SP",
+        "revenue": 160602.68,
+        "units": 1499,
+        "margin_proxy": 109740.72,
+        "margin_rate_pct": 81.19,
+        "area_m2": 245,
+        "revenue_per_m2": 655.5211428571429,
+        "margin_proxy_per_unit": 73.20928619079386
+      },
+      {
+        "seller_id": "6560211a19b47992c3666cc44a7e94c0",
+        "city": "sao paulo",
+        "state": "SP",
+        "revenue": 151265.77,
+        "units": 2033,
+        "margin_proxy": 95343.89,
+        "margin_rate_pct": 77.32,
+        "area_m2": 152,
+        "revenue_per_m2": 995.1695394736842,
+        "margin_proxy_per_unit": 46.89812592228234
+      },
+      {
+        "seller_id": "1f50f920176fa81dab994f9023523100",
+        "city": "sao jose do rio preto",
+        "state": "SP",
+        "revenue": 142104.98,
+        "units": 1931,
+        "margin_proxy": 71773.44,
+        "margin_rate_pct": 67.12,
+        "area_m2": 139,
+        "revenue_per_m2": 1022.3379856115108,
+        "margin_proxy_per_unit": 37.16905230450544
+      },
+      {
+        "seller_id": "46dc3b2cc0980fb8ec44634e21d2718e",
+        "city": "rio de janeiro",
+        "state": "RJ",
+        "revenue": 139909.69,
+        "units": 542,
+        "margin_proxy": 116312.69,
+        "margin_rate_pct": 90.79,
+        "area_m2": 119,
+        "revenue_per_m2": 1175.711680672269,
+        "margin_proxy_per_unit": 214.59905904059042
+      },
+      {
+        "seller_id": "a1043bafd471dff536d0c462352beb48",
+        "city": "ilicinea",
+        "state": "MG",
+        "revenue": 133745.25,
+        "units": 770,
+        "margin_proxy": 70057.07,
+        "margin_rate_pct": 68.75,
+        "area_m2": 154,
+        "revenue_per_m2": 868.4756493506494,
+        "margin_proxy_per_unit": 90.9832077922078
+      },
+      {
+        "seller_id": "cc419e0650a3c5ba77189a1882b7556a",
+        "city": "santo andre",
+        "state": "SP",
+        "revenue": 129957.41,
+        "units": 1775,
+        "margin_proxy": 78619.43,
+        "margin_rate_pct": 75.39,
+        "area_m2": 245,
+        "revenue_per_m2": 530.4384081632653,
+        "margin_proxy_per_unit": 44.29263661971831
+      },
+      {
+        "seller_id": "620c87c171fb2a6dd6e8bb4dec959fc6",
+        "city": "petropolis",
+        "state": "RJ",
+        "revenue": 128909.71,
+        "units": 798,
+        "margin_proxy": 100639.29,
+        "margin_rate_pct": 87.68,
+        "area_m2": 276,
+        "revenue_per_m2": 467.06416666666667,
+        "margin_proxy_per_unit": 126.1143984962406
+      },
+      {
+        "seller_id": "5dceca129747e92ff8ef7a997dc4f8ca",
+        "city": "santa barbara d´oeste",
+        "state": "SP",
+        "revenue": 125816.92,
+        "units": 346,
+        "margin_proxy": 98494.14,
+        "margin_rate_pct": 87.82,
+        "area_m2": 124,
+        "revenue_per_m2": 1014.6525806451613,
+        "margin_proxy_per_unit": 284.6651445086705
+      },
+      {
+        "seller_id": "7d13fca15225358621be4086e1eb0964",
+        "city": "ribeirao preto",
+        "state": "SP",
+        "revenue": 122261.02,
+        "units": 578,
+        "margin_proxy": 104996.92,
+        "margin_rate_pct": 92.4,
+        "area_m2": 190,
+        "revenue_per_m2": 643.479052631579,
+        "margin_proxy_per_unit": 181.65557093425605
+      },
+      {
+        "seller_id": "3d871de0142ce09b7081e2b9d1733cb1",
+        "city": "campo limpo paulista",
+        "state": "SP",
+        "revenue": 117347.71,
+        "units": 1147,
+        "margin_proxy": 72480.69,
+        "margin_rate_pct": 76.36,
+        "area_m2": 280,
+        "revenue_per_m2": 419.0989642857143,
+        "margin_proxy_per_unit": 63.19153443766347
+      },
+      {
+        "seller_id": "edb1ef5e36e0c8cd84eb3c9b003e486d",
+        "city": "teresopolis",
+        "state": "RJ",
+        "revenue": 83189.65,
+        "units": 175,
+        "margin_proxy": 75379.45,
+        "margin_rate_pct": 95.07,
+        "area_m2": 95,
+        "revenue_per_m2": 875.6805263157894,
+        "margin_proxy_per_unit": 430.7397142857143
+      },
+      {
+        "seller_id": "ccc4bbb5f32a6ab2b7066a4130f114e3",
+        "city": "curitiba",
+        "state": "PR",
+        "revenue": 79261.6,
+        "units": 192,
+        "margin_proxy": 68747.64,
+        "margin_rate_pct": 92.9,
+        "area_m2": 185,
+        "revenue_per_m2": 428.4410810810811,
+        "margin_proxy_per_unit": 358.060625
+      },
+      {
+        "seller_id": "cca3071e3e9bb7d12640c9fbe2301306",
+        "city": "ibitinga",
+        "state": "SP",
+        "revenue": 78381.29,
+        "units": 830,
+        "margin_proxy": 49638.49,
+        "margin_rate_pct": 77.55,
+        "area_m2": 100,
+        "revenue_per_m2": 783.8128999999999,
+        "margin_proxy_per_unit": 59.80540963855422
+      },
+      {
+        "seller_id": "8581055ce74af1daba164fdbd55a40de",
+        "city": "guarulhos",
+        "state": "SP",
+        "revenue": 74584.3,
+        "units": 435,
+        "margin_proxy": 55266.3,
+        "margin_rate_pct": 85.12,
+        "area_m2": 254,
+        "revenue_per_m2": 293.63897637795276,
+        "margin_proxy_per_unit": 127.04896551724138
+      },
+      {
+        "seller_id": "f7ba60f8c3f99e7ee4042fdef03b70c4",
+        "city": "sao bernardo do campo",
+        "state": "SP",
+        "revenue": 72736.01,
+        "units": 230,
+        "margin_proxy": 64053.99,
+        "margin_rate_pct": 93.65,
+        "area_m2": 274,
+        "revenue_per_m2": 265.45989051094887,
+        "margin_proxy_per_unit": 278.49560869565215
+      },
+      {
+        "seller_id": "fe2032dab1a61af8794248c8196565c9",
+        "city": "campinas",
+        "state": "SP",
+        "revenue": 70680.95,
+        "units": 306,
+        "margin_proxy": 61238.27,
+        "margin_rate_pct": 92.84,
+        "area_m2": 254,
+        "revenue_per_m2": 278.2714566929134,
+        "margin_proxy_per_unit": 200.1250653594771
+      }
+    ],
+    "stores_revenue_per_m2": [
+      {
+        "seller_id": "53243585a1d6dc2643021fd1853d8905",
+        "city": "lauro de freitas",
+        "state": "BA",
+        "revenue": 235856.68,
+        "units": 410,
+        "margin_proxy": 209695.42,
+        "margin_rate_pct": 94.13,
+        "area_m2": 97,
+        "revenue_per_m2": 2431.5121649484536,
+        "margin_proxy_per_unit": 511.4522439024391
+      },
+      {
+        "seller_id": "7c67e1448b00f6e969d365cea6b010ab",
+        "city": "itaquaquecetuba",
+        "state": "SP",
+        "revenue": 239536.44,
+        "units": 1364,
+        "margin_proxy": 136311.34,
+        "margin_rate_pct": 72.54,
+        "area_m2": 119,
+        "revenue_per_m2": 2012.9112605042017,
+        "margin_proxy_per_unit": 99.935
+      },
+      {
+        "seller_id": "7a67c85e85bb2ce8582c35f2203ad736",
+        "city": "sao paulo",
+        "state": "SP",
+        "revenue": 162648.38,
+        "units": 1171,
+        "margin_proxy": 120842.68,
+        "margin_rate_pct": 85.25,
+        "area_m2": 81,
+        "revenue_per_m2": 2008.0046913580247,
+        "margin_proxy_per_unit": 103.19614005123825
+      },
+      {
+        "seller_id": "1025f0e2d44d7041d6cf58b6550e0bfa",
+        "city": "sao paulo",
+        "state": "SP",
+        "revenue": 172860.69,
+        "units": 1428,
+        "margin_proxy": 105076.41,
+        "margin_rate_pct": 75.61,
+        "area_m2": 105,
+        "revenue_per_m2": 1646.2922857142858,
+        "margin_proxy_per_unit": 73.58292016806723
+      },
+      {
+        "seller_id": "4a3ca9315b744ce9f8e9374361493884",
+        "city": "ibitinga",
+        "state": "SP",
+        "revenue": 235539.96,
+        "units": 1987,
+        "margin_proxy": 165405.88,
+        "margin_rate_pct": 82.51,
+        "area_m2": 172,
+        "revenue_per_m2": 1369.4183720930232,
+        "margin_proxy_per_unit": 83.24402617010568
+      },
+      {
+        "seller_id": "46dc3b2cc0980fb8ec44634e21d2718e",
+        "city": "rio de janeiro",
+        "state": "RJ",
+        "revenue": 139909.69,
+        "units": 542,
+        "margin_proxy": 116312.69,
+        "margin_rate_pct": 90.79,
+        "area_m2": 119,
+        "revenue_per_m2": 1175.711680672269,
+        "margin_proxy_per_unit": 214.59905904059042
+      },
+      {
+        "seller_id": "4869f7a5dfa277a7dca6462dcf3b52b2",
+        "city": "guariba",
+        "state": "SP",
+        "revenue": 249640.7,
+        "units": 1156,
+        "margin_proxy": 209304.56,
+        "margin_rate_pct": 91.21,
+        "area_m2": 224,
+        "revenue_per_m2": 1114.4674107142857,
+        "margin_proxy_per_unit": 181.05930795847752
+      },
+      {
+        "seller_id": "1f50f920176fa81dab994f9023523100",
+        "city": "sao jose do rio preto",
+        "state": "SP",
+        "revenue": 142104.98,
+        "units": 1931,
+        "margin_proxy": 71773.44,
+        "margin_rate_pct": 67.12,
+        "area_m2": 139,
+        "revenue_per_m2": 1022.3379856115108,
+        "margin_proxy_per_unit": 37.16905230450544
+      },
+      {
+        "seller_id": "5dceca129747e92ff8ef7a997dc4f8ca",
+        "city": "santa barbara d´oeste",
+        "state": "SP",
+        "revenue": 125816.92,
+        "units": 346,
+        "margin_proxy": 98494.14,
+        "margin_rate_pct": 87.82,
+        "area_m2": 124,
+        "revenue_per_m2": 1014.6525806451613,
+        "margin_proxy_per_unit": 284.6651445086705
+      },
+      {
+        "seller_id": "6560211a19b47992c3666cc44a7e94c0",
+        "city": "sao paulo",
+        "state": "SP",
+        "revenue": 151265.77,
+        "units": 2033,
+        "margin_proxy": 95343.89,
+        "margin_rate_pct": 77.32,
+        "area_m2": 152,
+        "revenue_per_m2": 995.1695394736842,
+        "margin_proxy_per_unit": 46.89812592228234
+      },
+      {
+        "seller_id": "edb1ef5e36e0c8cd84eb3c9b003e486d",
+        "city": "teresopolis",
+        "state": "RJ",
+        "revenue": 83189.65,
+        "units": 175,
+        "margin_proxy": 75379.45,
+        "margin_rate_pct": 95.07,
+        "area_m2": 95,
+        "revenue_per_m2": 875.6805263157894,
+        "margin_proxy_per_unit": 430.7397142857143
+      },
+      {
+        "seller_id": "a1043bafd471dff536d0c462352beb48",
+        "city": "ilicinea",
+        "state": "MG",
+        "revenue": 133745.25,
+        "units": 770,
+        "margin_proxy": 70057.07,
+        "margin_rate_pct": 68.75,
+        "area_m2": 154,
+        "revenue_per_m2": 868.4756493506494,
+        "margin_proxy_per_unit": 90.9832077922078
+      },
+      {
+        "seller_id": "cca3071e3e9bb7d12640c9fbe2301306",
+        "city": "ibitinga",
+        "state": "SP",
+        "revenue": 78381.29,
+        "units": 830,
+        "margin_proxy": 49638.49,
+        "margin_rate_pct": 77.55,
+        "area_m2": 100,
+        "revenue_per_m2": 783.8128999999999,
+        "margin_proxy_per_unit": 59.80540963855422
+      },
+      {
+        "seller_id": "fa1c13f2614d7b5c4749cbc52fecda94",
+        "city": "sumare",
+        "state": "SP",
+        "revenue": 204084.73,
+        "units": 586,
+        "margin_proxy": 183999.33,
+        "margin_rate_pct": 94.82,
+        "area_m2": 262,
+        "revenue_per_m2": 778.9493511450382,
+        "margin_proxy_per_unit": 313.99203071672355
+      },
+      {
+        "seller_id": "da8622b14eb17ae2831f4ac5b9dab84a",
+        "city": "piracicaba",
+        "state": "SP",
+        "revenue": 185192.32,
+        "units": 1551,
+        "margin_proxy": 135280.82,
+        "margin_rate_pct": 84.43,
+        "area_m2": 251,
+        "revenue_per_m2": 737.8180079681275,
+        "margin_proxy_per_unit": 87.22167633784656
+      }
+    ],
+    "stores_high_sales_low_margin": [
+      {
+        "seller_id": "4869f7a5dfa277a7dca6462dcf3b52b2",
+        "city": "guariba",
+        "state": "SP",
+        "revenue": 249640.7,
+        "units": 1156,
+        "margin_proxy": 209304.56,
+        "margin_rate_pct": 91.21,
+        "area_m2": 224,
+        "revenue_per_m2": 1114.4674107142857,
+        "margin_proxy_per_unit": 181.05930795847752
+      },
+      {
+        "seller_id": "7c67e1448b00f6e969d365cea6b010ab",
+        "city": "itaquaquecetuba",
+        "state": "SP",
+        "revenue": 239536.44,
+        "units": 1364,
+        "margin_proxy": 136311.34,
+        "margin_rate_pct": 72.54,
+        "area_m2": 119,
+        "revenue_per_m2": 2012.9112605042017,
+        "margin_proxy_per_unit": 99.935
+      },
+      {
+        "seller_id": "53243585a1d6dc2643021fd1853d8905",
+        "city": "lauro de freitas",
+        "state": "BA",
+        "revenue": 235856.68,
+        "units": 410,
+        "margin_proxy": 209695.42,
+        "margin_rate_pct": 94.13,
+        "area_m2": 97,
+        "revenue_per_m2": 2431.5121649484536,
+        "margin_proxy_per_unit": 511.4522439024391
+      },
+      {
+        "seller_id": "4a3ca9315b744ce9f8e9374361493884",
+        "city": "ibitinga",
+        "state": "SP",
+        "revenue": 235539.96,
+        "units": 1987,
+        "margin_proxy": 165405.88,
+        "margin_rate_pct": 82.51,
+        "area_m2": 172,
+        "revenue_per_m2": 1369.4183720930232,
+        "margin_proxy_per_unit": 83.24402617010568
+      },
+      {
+        "seller_id": "fa1c13f2614d7b5c4749cbc52fecda94",
+        "city": "sumare",
+        "state": "SP",
+        "revenue": 204084.73,
+        "units": 586,
+        "margin_proxy": 183999.33,
+        "margin_rate_pct": 94.82,
+        "area_m2": 262,
+        "revenue_per_m2": 778.9493511450382,
+        "margin_proxy_per_unit": 313.99203071672355
+      },
+      {
+        "seller_id": "da8622b14eb17ae2831f4ac5b9dab84a",
+        "city": "piracicaba",
+        "state": "SP",
+        "revenue": 185192.32,
+        "units": 1551,
+        "margin_proxy": 135280.82,
+        "margin_rate_pct": 84.43,
+        "area_m2": 251,
+        "revenue_per_m2": 737.8180079681275,
+        "margin_proxy_per_unit": 87.22167633784656
+      },
+      {
+        "seller_id": "7e93a43ef30c4f03f38b393420bc753a",
+        "city": "barueri",
+        "state": "SP",
+        "revenue": 182754.05,
+        "units": 340,
+        "margin_proxy": 170109.69,
+        "margin_rate_pct": 96.42,
+        "area_m2": 287,
+        "revenue_per_m2": 636.7736933797909,
+        "margin_proxy_per_unit": 500.32261764705885
+      },
+      {
+        "seller_id": "1025f0e2d44d7041d6cf58b6550e0bfa",
+        "city": "sao paulo",
+        "state": "SP",
+        "revenue": 172860.69,
+        "units": 1428,
+        "margin_proxy": 105076.41,
+        "margin_rate_pct": 75.61,
+        "area_m2": 105,
+        "revenue_per_m2": 1646.2922857142858,
+        "margin_proxy_per_unit": 73.58292016806723
+      },
+      {
+        "seller_id": "7a67c85e85bb2ce8582c35f2203ad736",
+        "city": "sao paulo",
+        "state": "SP",
+        "revenue": 162648.38,
+        "units": 1171,
+        "margin_proxy": 120842.68,
+        "margin_rate_pct": 85.25,
+        "area_m2": 81,
+        "revenue_per_m2": 2008.0046913580247,
+        "margin_proxy_per_unit": 103.19614005123825
+      },
+      {
+        "seller_id": "955fee9216a65b617aa5c0531780ce60",
+        "city": "sao paulo",
+        "state": "SP",
+        "revenue": 160602.68,
+        "units": 1499,
+        "margin_proxy": 109740.72,
+        "margin_rate_pct": 81.19,
+        "area_m2": 245,
+        "revenue_per_m2": 655.5211428571429,
+        "margin_proxy_per_unit": 73.20928619079386
+      }
+    ],
+    "products_high_volume_low_margin": [
+      {
+        "product_id": "154e7e31ebfa092203795c972e5804a6",
+        "category": "health_beauty",
+        "units": 281,
+        "revenue": 10063.11,
+        "margin_proxy": 2587.27,
+        "margin_rate_pct": 40.9
+      },
+      {
+        "product_id": "389d119b48cf3043d311335e499d9c6b",
+        "category": "garden_tools",
+        "units": 392,
+        "revenue": 28682.68,
+        "margin_proxy": 14198.5,
+        "margin_rate_pct": 66.22
+      },
+      {
+        "product_id": "53759a2ecddad2bb87a079a1f1519f73",
+        "category": "garden_tools",
+        "units": 373,
+        "revenue": 27268.23,
+        "margin_proxy": 13506.17,
+        "margin_rate_pct": 66.25
+      },
+      {
+        "product_id": "368c6c730842d78016ad823897a372db",
+        "category": "garden_tools",
+        "units": 388,
+        "revenue": 27984.4,
+        "margin_proxy": 14129.2,
+        "margin_rate_pct": 67.1
+      },
+      {
+        "product_id": "d1c427060a0f73f6b889a5c7c61f2ac4",
+        "category": "computers_accessories",
+        "units": 343,
+        "revenue": 60976.03,
+        "margin_proxy": 33452.99,
+        "margin_rate_pct": 70.85
+      },
+      {
+        "product_id": "422879e10f46682990de24d770e7f83d",
+        "category": "garden_tools",
+        "units": 484,
+        "revenue": 34201.26,
+        "margin_proxy": 18953.18,
+        "margin_rate_pct": 71.31
+      },
+      {
+        "product_id": "aca2eb7d00ea1a7b8ebd4e68314663af",
+        "category": "furniture_decor",
+        "units": 527,
+        "revenue": 44820.76,
+        "margin_proxy": 30397.04,
+        "margin_rate_pct": 80.82
+      },
+      {
+        "product_id": "99a4788cb24856965c36a24e339b6058",
+        "category": "bed_bath_table",
+        "units": 488,
+        "revenue": 51071.6,
+        "margin_proxy": 34979.52,
+        "margin_rate_pct": 81.3
+      },
+      {
+        "product_id": "3dd2a17168ec895c781a9191c1e95ad7",
+        "category": "computers_accessories",
+        "units": 274,
+        "revenue": 48212.22,
+        "margin_proxy": 33952.98,
+        "margin_rate_pct": 82.65
+      },
+      {
+        "product_id": "53b36df67ebb7c41585e8d54d6772e08",
+        "category": "watches_gifts",
+        "units": 323,
+        "revenue": 39957.93,
+        "margin_proxy": 35408.91,
+        "margin_rate_pct": 93.96
+      }
+    ],
+    "products_low_sale_high_margin": [
+      {
+        "product_id": "f1c7f353075ce59d8a6f3cf58f419c9c",
+        "category": "bed_bath_table",
+        "units": 154,
+        "revenue": 33316.76,
+        "margin_proxy": 26677.96,
+        "margin_rate_pct": 88.93
+      },
+      {
+        "product_id": "6cdd53843498f92890544667809f1595",
+        "category": "health_beauty",
+        "units": 156,
+        "revenue": 59093.99,
+        "margin_proxy": 50366.41,
+        "margin_rate_pct": 92.03
+      },
+      {
+        "product_id": "35afc973633aaeb6b877ff57b2793310",
+        "category": "home_confort",
+        "units": 165,
+        "revenue": 17106.69,
+        "margin_proxy": 11863.09,
+        "margin_rate_pct": 81.9
+      },
+      {
+        "product_id": "e0d64dcfaa3b6db5c54ca298ae101d05",
+        "category": "watches_gifts",
+        "units": 194,
+        "revenue": 35344.09,
+        "margin_proxy": 28229.55,
+        "margin_rate_pct": 88.81
+      },
+      {
+        "product_id": "bb50f2e236e5eea0100680137654686c",
+        "category": "health_beauty",
+        "units": 195,
+        "revenue": 67606.1,
+        "margin_proxy": 60163.9,
+        "margin_rate_pct": 94.18
+      },
+      {
+        "product_id": "5a848e4ab52fd5445cdc07aab1c40e48",
+        "category": "sem_categoria",
+        "units": 197,
+        "revenue": 27286.05,
+        "margin_proxy": 21172.01,
+        "margin_rate_pct": 87.38
+      },
+      {
+        "product_id": "a62e25e09e05e6faf31d90c6ec1aa3d1",
+        "category": "watches_gifts",
+        "units": 226,
+        "revenue": 27998.3,
+        "margin_proxy": 20103.7,
+        "margin_rate_pct": 83.59
+      },
+      {
+        "product_id": "2b4609f8948be18874494203496bc318",
+        "category": "health_beauty",
+        "units": 260,
+        "revenue": 26659.74,
+        "margin_proxy": 18774.7,
+        "margin_rate_pct": 82.65
+      },
+      {
+        "product_id": "3dd2a17168ec895c781a9191c1e95ad7",
+        "category": "computers_accessories",
+        "units": 274,
+        "revenue": 48212.22,
+        "margin_proxy": 33952.98,
+        "margin_rate_pct": 82.65
+      },
+      {
+        "product_id": "53b36df67ebb7c41585e8d54d6772e08",
+        "category": "watches_gifts",
+        "units": 323,
+        "revenue": 39957.93,
+        "margin_proxy": 35408.91,
+        "margin_rate_pct": 93.96
+      }
+    ]
+  }
+}

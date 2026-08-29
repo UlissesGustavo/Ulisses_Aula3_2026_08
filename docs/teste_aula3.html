@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>teste_aula3</title>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+    <style>
+      :root {
+        --bg: #0b1020;
+        --panel: #121d31;
+        --panel-2: #182942;
+        --text: #edf4ff;
+        --muted: #a8bfdc;
+        --primary: #5ac8fa;
+        --secondary: #81e6a8;
+        --warning: #ffbf69;
+        --danger: #ff7ea8;
+        --grid: rgba(255,255,255,0.08);
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(135deg, #0b1020, #101827);
+        color: var(--text);
+      }
+      .container { max-width: 1500px; margin: 0 auto; padding: 24px; }
+      .header {
+        display: flex; justify-content: space-between; align-items: center;
+        gap: 16px; flex-wrap: wrap; margin-bottom: 18px;
+      }
+      h1 { margin: 0; font-size: clamp(1.8rem, 2vw, 2.8rem); }
+      .sub { color: var(--muted); margin-top: 6px; }
+      .tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+      .tab {
+        background: rgba(90,200,250,0.08); border: 1px solid rgba(90,200,250,0.42);
+        color: var(--text); border-radius: 999px; padding: 9px 15px; cursor: pointer; font-weight: 700;
+      }
+      .tab.active { background: var(--primary); color: #062033; }
+      .grid {
+        display: grid; grid-template-columns: repeat(4, minmax(180px, 1fr));
+        gap: 16px; margin: 18px 0 22px;
+      }
+      .card {
+        background: rgba(18,29,49,0.96); border-radius: 16px; border: 1px solid rgba(255,255,255,0.08);
+        padding: 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+      }
+      .label { color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; }
+      .value { font-size: clamp(1.5rem, 2vw, 2.4rem); font-weight: 700; margin-top: 8px; }
+      .note { margin-top: 8px; color: var(--secondary); font-size: 0.9rem; }
+      .layout { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; }
+      .panel {
+        background: rgba(18,29,49,0.96); border-radius: 16px; border: 1px solid rgba(255,255,255,0.08);
+        padding: 18px;
+      }
+      .panel h2 { margin: 0 0 12px; font-size: 1.1rem; }
+      .chart { width: 100%; min-height: 320px; }
+      svg { width: 100%; height: 100%; }
+      .axis text { fill: var(--muted); font-size: 11px; }
+      .axis path, .axis line { stroke: var(--grid); }
+      .bar { fill: var(--primary); cursor: pointer; }
+      .bar.alt { fill: var(--secondary); }
+      .bar.warn { fill: var(--warning); }
+      .bar.danger { fill: var(--danger); }
+      .table-wrap { max-height: 420px; overflow:auto; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      th { position: sticky; top: 0; background: rgba(18,29,49,0.98); color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+      .insight {
+        margin-top: 18px; background: rgba(129,230,168,0.08); border: 1px solid rgba(129,230,168,0.35);
+        border-radius: 12px; padding: 14px 16px;
+      }
+      .insight strong { color: var(--secondary); }
+      @media (max-width: 980px) {
+        .grid { grid-template-columns: repeat(2, minmax(180px, 1fr)); }
+        .layout { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 560px) {
+        .grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div>
+          <h1>teste_aula3</h1>
+          <div class="sub">Dashboard de performance comercial e demografia</div>
+        </div>
+        <div class="tabs" id="tabs"></div>
+      </div>
+
+      <div class="grid" id="cards"></div>
+
+      <div class="layout">
+        <div class="panel">
+          <h2 id="chartTitle">Análise</h2>
+          <div id="chart" class="chart"></div>
+        </div>
+        <div class="panel">
+          <h2 id="detailTitle">Comparativo</h2>
+          <div id="detail" class="chart"></div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top: 18px;">
+        <h2 id="tableTitle">Tabela detalhada</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Categoria / Produto / Loja</th>
+                <th>Contexto</th>
+                <th>Quantidade</th>
+                <th>Receita</th>
+                <th>Margem</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="insight" id="insight"></div>
+    </div>
+
+    <script>
+      let currentView = 'category_revenue_national';
+
+      function formatCurrency(value) {
+        return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(value || 0);
+      }
+      function formatPct(value) {
+        return `${(value || 0).toFixed(1)}%`;
+      }
+      function formatNumber(value) {
+        return new Intl.NumberFormat('pt-BR').format(value || 0);
+      }
+
+      async function loadData() {
+        return d3.json('data/teste_aula3.json');
+      }
+
+      function buildTabs() {
+        const options = [
+          { key: 'category_revenue_national', label: 'Categorias por faturamento' },
+          { key: 'product_growth_last_12m', label: 'Crescimento 12m' },
+          { key: 'product_losing_share', label: 'Perda de participação' },
+          { key: 'revenue_by_region_state', label: 'Faturamento por estado/região' },
+          { key: 'revenue_by_city', label: 'Faturamento por cidade' },
+          { key: 'stores_revenue_per_m2', label: 'Faturamento por m²' },
+          { key: 'stores_high_sales_low_margin', label: 'Vendas altas + margem baixa' },
+          { key: 'products_high_volume_low_margin', label: 'Alto volume + baixa margem' },
+          { key: 'products_low_sale_high_margin', label: 'Baixa venda + alta margem' }
+        ];
+
+        const tabs = d3.select('#tabs');
+        tabs.selectAll('button')
+          .data(options)
+          .join('button')
+          .attr('class', d => `tab ${currentView === d.key ? 'active' : ''}`)
+          .text(d => d.label)
+          .on('click', (_, d) => {
+            currentView = d.key;
+            renderDashboard(data);
+          });
+      }
+
+      function renderCards(data) {
+        const payload = data.questions;
+        let cards = [];
+
+        if (currentView === 'category_revenue_national') {
+          const top = payload.category_revenue_national[0];
+          cards = [
+            { label: 'Maior categoria', value: top.category, note: `${formatCurrency(top.revenue)} em faturamento` },
+            { label: 'Receita total', value: formatCurrency(payload.category_revenue_national.reduce((s, x) => s + x.revenue, 0)), note: 'nacional' },
+            { label: 'Top 3 share', value: formatPct((payload.category_revenue_national.slice(0,3).reduce((s,x)=>s+x.revenue,0) / payload.category_revenue_national.reduce((s,x)=>s+x.revenue,0)) * 100), note: 'do faturamento total' },
+            { label: 'Unidades', value: formatNumber(payload.category_revenue_national.reduce((s,x)=>s+x.units,0)), note: 'itens vendidos' }
+          ];
+        } else if (currentView === 'product_growth_last_12m') {
+          const top = payload.product_growth_last_12m[0];
+          cards = [
+            { label: 'Maior crescimento', value: top.product_id, note: `${formatPct(top.growth_pct)} no período` },
+            { label: 'Receita atual', value: formatCurrency(top.current_revenue), note: 'últimos 12 meses' },
+            { label: 'Receita anterior', value: formatCurrency(top.previous_revenue), note: 'período anterior' },
+            { label: 'Taxa média', value: formatPct(d3.mean(payload.product_growth_last_12m, d => d.growth_pct)), note: 'do ranking' }
+          ];
+        } else if (currentView === 'product_losing_share') {
+          const top = payload.product_losing_share[0];
+          cards = [
+            { label: 'Maior perda', value: top.product_id, note: `${formatPct(top.share_loss_pct)} de perda` },
+            { label: 'Receita atual', value: formatCurrency(top.current_revenue), note: 'últimos 12 meses' },
+            { label: 'Participação atual', value: formatPct(top.current_share_pct), note: 'do total atual' },
+            { label: 'Participação anterior', value: formatPct(top.previous_share_pct), note: 'período anterior' }
+          ];
+        } else if (currentView === 'revenue_by_region_state' || currentView === 'revenue_by_city') {
+          const all = currentView === 'revenue_by_region_state' ? payload.revenue_by_region_state : payload.revenue_by_city;
+          const top = all[0];
+          cards = [
+            { label: 'Maior faturamento', value: currentView === 'revenue_by_region_state' ? top.region : top.city, note: formatCurrency(top.revenue) },
+            { label: 'Total', value: formatCurrency(all.reduce((s, x) => s + x.revenue, 0)), note: 'acumulado' },
+            { label: 'Estado / região', value: currentView === 'revenue_by_region_state' ? top.state : top.region, note: 'mais relevante' },
+            { label: 'Unidades', value: formatNumber(all.reduce((s, x) => s + x.units, 0)), note: 'pedidos/itens' }
+          ];
+        } else if (currentView === 'stores_revenue_per_m2' || currentView === 'stores_high_sales_low_margin') {
+          const all = currentView === 'stores_revenue_per_m2' ? payload.stores_revenue_per_m2 : payload.stores_high_sales_low_margin;
+          const top = all[0];
+          cards = [
+            { label: 'Top loja', value: top.seller_id, note: formatCurrency(top.revenue) },
+            { label: 'Rev/m²', value: formatCurrency(top.revenue_per_m2 || top.revenue), note: 'faturamento por área' },
+            { label: 'Margem', value: formatPct(top.margin_rate_pct || 0), note: 'margem estimada' },
+            { label: 'Unidades', value: formatNumber(top.units), note: 'vendas da loja' }
+          ];
+        } else if (currentView === 'products_high_volume_low_margin' || currentView === 'products_low_sale_high_margin') {
+          const all = currentView === 'products_high_volume_low_margin' ? payload.products_high_volume_low_margin : payload.products_low_sale_high_margin;
+          const top = all[0];
+          cards = [
+            { label: 'Produto', value: top.product_id, note: top.category },
+            { label: 'Unidades', value: formatNumber(top.units), note: 'volume' },
+            { label: 'Receita', value: formatCurrency(top.revenue), note: 'faturamento' },
+            { label: 'Margem', value: formatPct(top.margin_rate_pct), note: 'rentabilidade' }
+          ];
+        }
+
+        d3.select('#cards').selectAll('.card')
+          .data(cards)
+          .join('div')
+          .attr('class', 'card')
+          .html(d => `
+            <div class="label">${d.label}</div>
+            <div class="value">${d.value}</div>
+            <div class="note">${d.note}</div>
+          `);
+      }
+
+      function renderChart(data) {
+        const payload = data.questions;
+        let series = [];
+        let title = 'Análise';
+        let sublabel = d => d.label;
+        let valueKey = 'revenue';
+        let type = 'bar';
+
+        if (currentView === 'category_revenue_national') {
+          series = payload.category_revenue_national.slice(0, 8).map(d => ({ label: d.category, value: d.revenue }));
+          title = 'Categorias que mais contribuem para o faturamento nacional';
+        } else if (currentView === 'product_growth_last_12m') {
+          series = payload.product_growth_last_12m.slice(0, 8).map(d => ({ label: d.product_id, value: d.growth_pct }));
+          title = 'Produtos com maior crescimento de vendas nos últimos 12 meses';
+          valueKey = 'growth';
+        } else if (currentView === 'product_losing_share') {
+          series = payload.product_losing_share.slice(0, 8).map(d => ({ label: d.product_id, value: d.share_loss_pct }));
+          title = 'Produtos perdendo participação no faturamento';
+          valueKey = 'loss';
+        } else if (currentView === 'revenue_by_region_state') {
+          series = payload.revenue_by_region_state.slice(0, 10).map(d => ({ label: `${d.region}-${d.state}`, value: d.revenue }));
+          title = 'Faturamento por estado e região';
+        } else if (currentView === 'revenue_by_city') {
+          series = payload.revenue_by_city.slice(0, 10).map(d => ({ label: d.city, value: d.revenue }));
+          title = 'Faturamento por cidade';
+        } else if (currentView === 'stores_revenue_per_m2') {
+          series = payload.stores_revenue_per_m2.slice(0, 8).map(d => ({ label: d.seller_id, value: d.revenue_per_m2 }));
+          title = 'Lojas com maior faturamento por m²';
+        } else if (currentView === 'stores_high_sales_low_margin') {
+          series = payload.stores_high_sales_low_margin.slice(0, 8).map(d => ({ label: d.seller_id, value: d.margin_rate_pct }));
+          title = 'Lojas que vendem mais e têm menor margem';
+        } else if (currentView === 'products_high_volume_low_margin') {
+          series = payload.products_high_volume_low_margin.slice(0, 8).map(d => ({ label: d.product_id, value: d.margin_rate_pct }));
+          title = 'Produtos com alto volume e baixa rentabilidade';
+        } else if (currentView === 'products_low_sale_high_margin') {
+          series = payload.products_low_sale_high_margin.slice(0, 8).map(d => ({ label: d.product_id, value: d.margin_rate_pct }));
+          title = 'Produtos com baixa venda e alta margem';
+        }
+
+        const chart = d3.select('#chart');
+        chart.html('');
+
+        const width = chart.node().clientWidth || 700;
+        const height = 320;
+        const margin = { top: 18, right: 20, bottom: 90, left: 70 };
+
+        const svg = chart.append('svg').attr('viewBox', `0 0 ${width} ${height}`);
+        const x = d3.scaleBand().domain(series.map(d => d.label)).range([margin.left, width - margin.right]).padding(0.2);
+        const maxVal = d3.max(series, d => d.value) || 1;
+        const y = d3.scaleLinear().domain([0, maxVal * 1.15]).nice().range([height - margin.bottom, margin.top]);
+
+        svg.append('g')
+          .attr('class', 'axis')
+          .attr('transform', `translate(0,${height - margin.bottom})`)
+          .call(d3.axisBottom(x))
+          .selectAll('text')
+          .style('text-anchor', 'end')
+          .attr('dx', '-0.6em')
+          .attr('dy', '0.8em')
+          .attr('transform', 'rotate(-30)');
+
+        svg.append('g')
+          .attr('class', 'axis')
+          .attr('transform', `translate(${margin.left},0)`)
+          .call(d3.axisLeft(y).ticks(5).tickFormat(v => valueKey === 'growth' || valueKey === 'loss' ? `${v.toFixed(0)}%` : `R$${(v/1000).toFixed(0)}k`));
+
+        svg.selectAll('.bar')
+          .data(series)
+          .join('rect')
+          .attr('class', d => `bar ${currentView.includes('margin') ? 'alt' : ''}`)
+          .attr('x', d => x(d.label))
+          .attr('y', d => y(d.value))
+          .attr('width', x.bandwidth())
+          .attr('height', d => y(0) - y(d.value))
+          .attr('rx', 8);
+
+        d3.select('#chartTitle').text(title);
+      }
+
+      function renderDetail(data) {
+        const payload = data.questions;
+        let detail = [];
+        let title = 'Comparativo';
+        if (currentView === 'category_revenue_national') {
+          const top = payload.category_revenue_national.slice(0, 5);
+          detail = top.map(d => ({ label: d.category, value: d.revenue }));
+          title = 'Top 5 categorias';
+        } else if (currentView === 'product_growth_last_12m') {
+          detail = payload.product_growth_last_12m.slice(0, 5).map(d => ({ label: d.product_id, value: d.growth_pct }));
+          title = 'Top 5 em crescimento';
+        } else if (currentView === 'product_losing_share') {
+          detail = payload.product_losing_share.slice(0, 5).map(d => ({ label: d.product_id, value: d.share_loss_pct }));
+          title = 'Top 5 em perda de participação';
+        } else if (currentView === 'revenue_by_region_state') {
+          detail = payload.revenue_by_region_state.slice(0, 5).map(d => ({ label: `${d.region}-${d.state}`, value: d.revenue }));
+          title = 'Estados com maior faturamento';
+        } else if (currentView === 'revenue_by_city') {
+          detail = payload.revenue_by_city.slice(0, 5).map(d => ({ label: d.city, value: d.revenue }));
+          title = 'Cidades com maior faturamento';
+        } else if (currentView === 'stores_revenue_per_m2') {
+          detail = payload.stores_revenue_per_m2.slice(0, 5).map(d => ({ label: d.seller_id, value: d.revenue_per_m2 }));
+          title = 'Top lojas por faturamento por m²';
+        } else if (currentView === 'stores_high_sales_low_margin') {
+          detail = payload.stores_high_sales_low_margin.slice(0, 5).map(d => ({ label: d.seller_id, value: d.margin_rate_pct }));
+          title = 'Lojas com menor margem';
+        } else if (currentView === 'products_high_volume_low_margin') {
+          detail = payload.products_high_volume_low_margin.slice(0, 5).map(d => ({ label: d.product_id, value: d.margin_rate_pct }));
+          title = 'Produtos com baixa rentabilidade';
+        } else if (currentView === 'products_low_sale_high_margin') {
+          detail = payload.products_low_sale_high_margin.slice(0, 5).map(d => ({ label: d.product_id, value: d.margin_rate_pct }));
+          title = 'Produtos com alta margem';
+        }
+
+        const chart = d3.select('#detail');
+        chart.html('');
+
+        const width = chart.node().clientWidth || 500;
+        const height = 320;
+        const margin = { top: 18, right: 20, bottom: 90, left: 50 };
+        const svg = chart.append('svg').attr('viewBox', `0 0 ${width} ${height}`);
+
+        const x = d3.scaleBand().domain(detail.map(d => d.label)).range([margin.left, width - margin.right]).padding(0.25);
+        const maxVal = d3.max(detail, d => d.value) || 1;
+        const y = d3.scaleLinear().domain([0, maxVal * 1.15]).nice().range([height - margin.bottom, margin.top]);
+
+        svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${height - margin.bottom})`).call(d3.axisBottom(x)).selectAll('text').style('text-anchor', 'end').attr('dx', '-0.6em').attr('dy', '0.8em').attr('transform', 'rotate(-28)');
+        svg.append('g').attr('class', 'axis').attr('transform', `translate(${margin.left},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(v => `${v.toFixed(0)}%`));
+
+        svg.selectAll('.bar').data(detail).join('rect').attr('class', 'bar alt').attr('x', d => x(d.label)).attr('y', d => y(d.value)).attr('width', x.bandwidth()).attr('height', d => y(0)-y(d.value)).attr('rx', 8);
+
+        d3.select('#detailTitle').text(title);
+      }
+
+      function renderTable(data) {
+        const payload = data.questions;
+        let rows = [];
+
+        if (currentView === 'category_revenue_national') {
+          rows = payload.category_revenue_national.slice(0, 8).map(d => ({ label: d.category, context: 'Categoria', quantity: d.units, revenue: d.revenue, margin: d.avg_item_value }));
+        } else if (currentView === 'product_growth_last_12m') {
+          rows = payload.product_growth_last_12m.slice(0, 8).map(d => ({ label: d.product_id, context: d.category, quantity: d.current_units, revenue: d.current_revenue, margin: d.growth_pct }));
+        } else if (currentView === 'product_losing_share') {
+          rows = payload.product_losing_share.slice(0, 8).map(d => ({ label: d.product_id, context: 'Produto', quantity: d.current_revenue, revenue: d.current_revenue, margin: d.share_loss_pct }));
+        } else if (currentView === 'revenue_by_region_state') {
+          rows = payload.revenue_by_region_state.slice(0, 8).map(d => ({ label: `${d.region} / ${d.state}`, context: 'Estado', quantity: d.units, revenue: d.revenue, margin: d.revenue / d.units }));
+        } else if (currentView === 'revenue_by_city') {
+          rows = payload.revenue_by_city.slice(0, 8).map(d => ({ label: d.city, context: d.region, quantity: d.units, revenue: d.revenue, margin: d.revenue / d.units }));
+        } else if (currentView === 'stores_revenue_per_m2') {
+          rows = payload.stores_revenue_per_m2.slice(0, 8).map(d => ({ label: d.seller_id, context: `${d.city}/${d.state}`, quantity: d.units, revenue: d.revenue, margin: d.revenue_per_m2 }));
+        } else if (currentView === 'stores_high_sales_low_margin') {
+          rows = payload.stores_high_sales_low_margin.slice(0, 8).map(d => ({ label: d.seller_id, context: `${d.city}/${d.state}`, quantity: d.units, revenue: d.revenue, margin: d.margin_rate_pct }));
+        } else if (currentView === 'products_high_volume_low_margin') {
+          rows = payload.products_high_volume_low_margin.slice(0, 8).map(d => ({ label: d.product_id, context: d.category, quantity: d.units, revenue: d.revenue, margin: d.margin_rate_pct }));
+        } else if (currentView === 'products_low_sale_high_margin') {
+          rows = payload.products_low_sale_high_margin.slice(0, 8).map(d => ({ label: d.product_id, context: d.category, quantity: d.units, revenue: d.revenue, margin: d.margin_rate_pct }));
+        }
+
+        d3.select('#tableBody')
+          .selectAll('tr')
+          .data(rows)
+          .join('tr')
+          .html(d => `
+            <td>${d.label}</td>
+            <td>${d.context}</td>
+            <td>${formatNumber(d.quantity)}</td>
+            <td>${formatCurrency(d.revenue)}</td>
+            <td>${d.margin < 100 ? formatPct(d.margin) : formatCurrency(d.margin)}</td>
+          `);
+      }
+
+      function renderInsight(data) {
+        const payload = data.questions;
+        let text = 'Insights desta visão.';
+
+        if (currentView === 'category_revenue_national') {
+          const top = payload.category_revenue_national[0];
+          text = `A categoria <strong>${top.category}</strong> lidera o faturamento nacional com <strong>${formatCurrency(top.revenue)}</strong>, mostrando a maior contribuição do mix comercial.`;
+        } else if (currentView === 'product_growth_last_12m') {
+          const top = payload.product_growth_last_12m[0];
+          text = `O produto <strong>${top.product_id}</strong> registrou o maior crescimento nos últimos 12 meses, com <strong>${formatPct(top.growth_pct)}</strong> e receita atual de <strong>${formatCurrency(top.current_revenue)}</strong>.`;
+        } else if (currentView === 'product_losing_share') {
+          const top = payload.product_losing_share[0];
+          text = `O produto <strong>${top.product_id}</strong> apresenta a maior redução de participação, com queda de <strong>${formatPct(top.share_loss_pct)}</strong> no faturamento total.`;
+        } else if (currentView === 'revenue_by_region_state') {
+          const top = payload.revenue_by_region_state[0];
+          text = `O maior faturamento está concentrado em <strong>${top.region} / ${top.state}</strong>, com <strong>${formatCurrency(top.revenue)}</strong>, indicando forte concentração geográfica.`;
+        } else if (currentView === 'stores_revenue_per_m2') {
+          const top = payload.stores_revenue_per_m2[0];
+          text = `A loja <strong>${top.seller_id}</strong> lidera a produtividade por área com <strong>${formatCurrency(top.revenue_per_m2)}</strong> por m².`;
+        } else if (currentView === 'stores_high_sales_low_margin') {
+          const top = payload.stores_high_sales_low_margin[0];
+          text = `A loja <strong>${top.seller_id}</strong> apresenta o maior volume de vendas com a menor margem aparente, sugerindo risco de diluição de rentabilidade.`;
+        } else if (currentView === 'products_high_volume_low_margin') {
+          const top = payload.products_high_volume_low_margin[0];
+          text = `O produto <strong>${top.product_id}</strong> combina alto volume com margem baixa (<strong>${formatPct(top.margin_rate_pct)}</strong>), exigindo revisão de precificação ou mix.`;
+        } else if (currentView === 'products_low_sale_high_margin') {
+          const top = payload.products_low_sale_high_margin[0];
+          text = `O produto <strong>${top.product_id}</strong> tem baixa rotatividade, mas alta margem (<strong>${formatPct(top.margin_rate_pct)}</strong>), sinal de oportunidade de fortalecimento de vendas.`;
+        }
+
+        document.getElementById('insight').innerHTML = text;
+      }
+
+      function renderDashboard(data) {
+        buildTabs();
+        renderCards(data);
+        renderChart(data);
+        renderDetail(data);
+        renderTable(data);
+        renderInsight(data);
+      }
+
+      let data = null;
+      loadData().then(result => {
+        data = result;
+        renderDashboard(data);
+      });
+    </script>
+  </body>
+</html>
